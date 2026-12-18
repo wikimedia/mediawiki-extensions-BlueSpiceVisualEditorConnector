@@ -1,193 +1,187 @@
-#mw-content-text,
-.oojsplus-color-picker-main-grid,
-.ve-init-mw-target-surface {
-	span,
-	div {
-		&.col-white {
-			color: #fff;
-		}
+// Text and background colours set by the colour tools of VisualEditor.
+// Loaded only on pages whose HTML uses these classes (see ColorStyles hook handler)
+// and in the editor. The selectors keep the specificity of the former nested rules
+// (ID + class + element) or raise it, but are written once per colour to keep the
+// module small.
+@contexts: ~':is( #mw-content-text, .oojsplus-color-picker-main-grid, .ve-init-mw-target-surface )';
 
-		&.col-blue-light {
-			color: #97bfe7;
-		}
+@{contexts} :is( span, div ).col-white {
+	color: #fff;
+}
 
-		&.col-blue {
-			color: #5185b9;
-		}
+@{contexts} :is( span, div ).col-blue-light {
+	color: #97bfe7;
+}
 
-		&.col-blue-dark {
-			color: #0060df;
-		}
+@{contexts} :is( span, div ).col-blue {
+	color: #5185b9;
+}
 
-		&.col-blue-navy {
-			color: #3e5389;
-		}
+@{contexts} :is( span, div ).col-blue-dark {
+	color: #0060df;
+}
 
-		&.col-orange {
-			color: #e49c00;
-		}
+@{contexts} :is( span, div ).col-blue-navy {
+	color: #3e5389;
+}
 
-		&.col-turquoise {
-			color: #259596;
-		}
+@{contexts} :is( span, div ).col-orange {
+	color: #e49c00;
+}
 
-		&.col-green {
-			color: #3fb34c;
-		}
+@{contexts} :is( span, div ).col-turquoise {
+	color: #259596;
+}
 
-		&.col-purple {
-			color: #cd41cb;
-		}
+@{contexts} :is( span, div ).col-green {
+	color: #3fb34c;
+}
 
-		&.col-red {
-			color: #b73a3a;
-		}
+@{contexts} :is( span, div ).col-purple {
+	color: #cd41cb;
+}
 
-		&.col-grey-light {
-			color: #d2d2d2;
-		}
+@{contexts} :is( span, div ).col-red {
+	color: #b73a3a;
+}
 
-		&.col-grey-medium {
-			color: #acacac;
-		}
+@{contexts} :is( span, div ).col-grey-light {
+	color: #d2d2d2;
+}
 
-		&.col-grey {
-			color: #787878;
-		}
+@{contexts} :is( span, div ).col-grey-medium {
+	color: #acacac;
+}
 
-		&.col-grey-dark {
-			color: #434343;
-		}
+@{contexts} :is( span, div ).col-grey {
+	color: #787878;
+}
 
-		&.col-black {
-			color: #000;
-		}
+@{contexts} :is( span, div ).col-grey-dark {
+	color: #434343;
+}
 
-		&.oojsplus-color-picker-palette-color {
-			/* Keep this aligned with the background colors. These classes define actual colors for the color picker blocks */
-			&.col-white-bg {
-				color: #fff;
-			}
+@{contexts} :is( span, div ).col-black {
+	color: #000;
+}
 
-			&.col-blue-light-bg {
-				color: #e0ecf8;
-			}
+/* Colour blocks of the colour picker. Keep these aligned with the background colours */
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-white-bg {
+	color: #fff;
+}
 
-			&.col-blue-bg {
-				color: #cadaea;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-blue-light-bg {
+	color: #e0ecf8;
+}
 
-			&.col-blue-dark-bg {
-				color: #b2cff5;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-blue-bg {
+	color: #cadaea;
+}
 
-			&.col-blue-navy-bg {
-				color: #c5cbdb;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-blue-dark-bg {
+	color: #b2cff5;
+}
 
-			&.col-orange-bg {
-				color: #f7e1b2;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-blue-navy-bg {
+	color: #c5cbdb;
+}
 
-			&.col-turquoise-bg {
-				color: #bddfdf;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-orange-bg {
+	color: #f7e1b2;
+}
 
-			&.col-green-bg {
-				color: #c5e8c9;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-turquoise-bg {
+	color: #bddfdf;
+}
 
-			&.col-purple-bg {
-				color: #f0c6ef;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-green-bg {
+	color: #c5e8c9;
+}
 
-			&.col-red-bg {
-				color: #e9c4c4;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-purple-bg {
+	color: #f0c6ef;
+}
 
-			&.col-grey-light-bg {
-				color: #d2d2d2;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-red-bg {
+	color: #e9c4c4;
+}
 
-			&.col-grey-medium-bg {
-				color: #acacac;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-grey-light-bg {
+	color: #d2d2d2;
+}
 
-			&.col-grey-bg {
-				color: #787878;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-grey-medium-bg {
+	color: #acacac;
+}
 
-			&.col-grey-dark-bg {
-				color: #434343;
-			}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-grey-bg {
+	color: #787878;
+}
 
-			&.col-black-bg {
-				color: #000;
-			}
-		}
-	}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-grey-dark-bg {
+	color: #434343;
+}
 
-	th,
-	td,
-	span {
-		&.col-white-bg {
-			background-color: #fff;
-		}
+@{contexts} :is( span, div ).oojsplus-color-picker-palette-color.col-black-bg {
+	color: #000;
+}
 
-		&.col-blue-light-bg {
-			background-color: #e0ecf8;
-		}
+@{contexts} :is( th, td, span ).col-white-bg {
+	background-color: #fff;
+}
 
-		&.col-blue-bg {
-			background-color: #cadaea;
-		}
+@{contexts} :is( th, td, span ).col-blue-light-bg {
+	background-color: #e0ecf8;
+}
 
-		&.col-blue-dark-bg {
-			background-color: #b2cff5;
-		}
+@{contexts} :is( th, td, span ).col-blue-bg {
+	background-color: #cadaea;
+}
 
-		&.col-blue-navy-bg {
-			background-color: #c5cbdb;
-		}
+@{contexts} :is( th, td, span ).col-blue-dark-bg {
+	background-color: #b2cff5;
+}
 
-		&.col-orange-bg {
-			background-color: #f7e1b2;
-		}
+@{contexts} :is( th, td, span ).col-blue-navy-bg {
+	background-color: #c5cbdb;
+}
 
-		&.col-turquoise-bg {
-			background-color: #bddfdf;
-		}
+@{contexts} :is( th, td, span ).col-orange-bg {
+	background-color: #f7e1b2;
+}
 
-		&.col-green-bg {
-			background-color: #c5e8c9;
-		}
+@{contexts} :is( th, td, span ).col-turquoise-bg {
+	background-color: #bddfdf;
+}
 
-		&.col-purple-bg {
-			background-color: #f0c6ef;
-		}
+@{contexts} :is( th, td, span ).col-green-bg {
+	background-color: #c5e8c9;
+}
 
-		&.col-red-bg {
-			background-color: #e9c4c4;
-		}
+@{contexts} :is( th, td, span ).col-purple-bg {
+	background-color: #f0c6ef;
+}
 
-		&.col-grey-light-bg {
-			background-color: #d2d2d2;
-		}
+@{contexts} :is( th, td, span ).col-red-bg {
+	background-color: #e9c4c4;
+}
 
-		&.col-grey-medium-bg {
-			background-color: #acacac;
-		}
+@{contexts} :is( th, td, span ).col-grey-light-bg {
+	background-color: #d2d2d2;
+}
 
-		&.col-grey-bg {
-			background-color: #787878;
-		}
+@{contexts} :is( th, td, span ).col-grey-medium-bg {
+	background-color: #acacac;
+}
 
-		&.col-grey-dark-bg {
-			background-color: #434343;
-		}
+@{contexts} :is( th, td, span ).col-grey-bg {
+	background-color: #787878;
+}
 
-		&.col-black-bg {
-			background-color: #000;
-		}
-	}
+@{contexts} :is( th, td, span ).col-grey-dark-bg {
+	background-color: #434343;
+}
+
+@{contexts} :is( th, td, span ).col-black-bg {
+	background-color: #000;
 }
