@@ -2,7 +2,10 @@ var orig = ve.ui.TableAction.prototype.create; // eslint-disable-line no-var
 
 ve.ui.TableAction.prototype.create = function ( options ) {
 	const optionsDialog = new bs.vec.ui.dialog.CreateTableOptions(),
-		preselection = ve.init.target.surface.model.selection;
+		surfaceModel = ve.init.target.surface.getModel(),
+		// Unlike a selection, a fragment follows the changes made while the dialog is open,
+		// e.g. by other users who edit the page at the same time
+		preselection = surfaceModel.getFragment();
 
 	const windowManager = new OO.ui.WindowManager();
 	$( document.body ).append( windowManager.$element );
@@ -22,7 +25,7 @@ ve.ui.TableAction.prototype.create = function ( options ) {
 		options.attributes = ve.extendObject( {}, options.attributes, {
 			tablewidth: bs.ui.plugin.TableWidth.DEFAULT_WIDTH
 		} );
-		ve.init.target.surface.model.selection = preselection;
+		surfaceModel.setSelection( preselection.getSelection() );
 		return orig.call( this, options );
 	} );
 };
