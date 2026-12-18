@@ -125,6 +125,7 @@
 				"ext.bluespice.visualEditorConnector.standalone/init/sa/BlueSpiceTarget.js"
 			],
 			"dependencies": [
+				"ext.bluespice.visualEditorConnector.colors",
 				"ext.visualEditor.standalone",
 				"ext.bluespice.visualEditorConnector"
 			],
@@ -171,6 +172,7 @@
 				"ext.bluespice.visualEditorConnector.plugin/ClearStorageAfterSave.js"
 			],
 			"dependencies": [
+				"ext.bluespice.visualEditorConnector.colors",
 				"ext.visualEditor.mwcore",
 				"ext.bluespice.visualEditorConnector"
 			],
@@ -255,6 +257,7 @@
 				"ext.bluespice.visualEditorConnector.tags.js"
 			],
 			"dependencies": [
+				"ext.bluespice.visualEditorConnector.colors",
 				"ext.visualEditor.desktopArticleTarget.init",
 				"ext.bluespice"
 			],
@@ -592,7 +595,7 @@
 	"Hooks": {
 		"BSPageTemplatesModifyTargetUrl": "\\BlueSpice\\VisualEditorConnector\\Hook\\BSPageTemplatesModifyTargetUrl\\UseVisualEditor::callback",
 		"BeforePageDisplay": [
-			"\\BlueSpice\\VisualEditorConnector\\Hook\\BeforePageDisplay\\AddStaticStyles::callback",
+			"\\BlueSpice\\VisualEditorConnector\\Hook\\BeforePageDisplay\\AddTableStyles::callback",
 			"removeSwitchEditor"
 		],
 		"NamespaceManager::getMetaFields": "\\BlueSpice\\VisualEditorConnector\\Hook\\NamespaceManagerGetMetaFields\\RegisterMetaFields::callback",
@@ -600,7 +603,9 @@
 		"NamespaceManager::editNamespace": "\\BlueSpice\\VisualEditorConnector\\Hook\\NamespaceManagerEditNamespace\\SetVisualEditorValues::callback",
 		"NamespaceManagerBeforePersistSettings": "writeNamespaceConfiguration",
 		"MessagesPreLoad": "overrideMessage",
-		"MessageCacheFetchOverrides": "changeMessages"
+		"MessageCacheFetchOverrides": "changeMessages",
+		"ParserAfterTidy": "colorStyles",
+		"OutputPageBeforeHTML": "colorStyles"
 	},
 	"HookHandlers": {
 		"writeNamespaceConfiguration": {
@@ -615,6 +620,9 @@
 		},
 		"removeSwitchEditor": {
 			"class": "\\BlueSpice\\VisualEditorConnector\\Hook\\BeforePageDisplay\\RemoveSwitchEditor"
+		},
+		"colorStyles": {
+			"class": "\\BlueSpice\\VisualEditorConnector\\Hook\\ColorStyles"
 		}
 	},
 	"manifest_version": 2
